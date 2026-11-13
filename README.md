@@ -1,8 +1,10 @@
-# PSX Retro Tools for Blender
+# PSX Retro Tools: Free PS1 / PSX Graphics Add-on for Blender
 
-Bring authentic PlayStation 1-style visuals into Blender with a focused toolkit for low-poly rendering, low-resolution textures, vertex lighting, billboards, dithering, wobble, screen snapping, and retro post-processing.
+**Free Blender add-on** for authentic PlayStation 1 style visuals: real PS1 vertex jitter (GTE screen snapping), vertex wobble, low-poly rendering, low-resolution textures, dithering, Gouraud vertex lighting, billboards, Pixel-Perfect Upscale and retro post-processing. Works with Blender 5.0, 5.1 and 5.2 on Windows, macOS and Linux.
 
-**Downloaded by 16,000+ artists and developers**
+**Free to download · Downloaded by 16,000+ artists and developers · Latest version 1.8.0**
+
+<p><img src="assets/gifs/gte-screen-snap-ps1-vertex-jitter.gif" alt="PS1 vertex jitter in Blender: GTE Screen Snap snaps Suzanne's vertices to whole PS1 screen pixels while the camera moves"></p>
 
 [Download on itch.io](https://fawkek.itch.io/psx-retro-tools) · [Read the devlogs](https://fawkek.itch.io/psx-retro-tools/devlog) · [Follow @fawkek_obj](https://x.com/fawkek_obj)
 
@@ -14,6 +16,7 @@ It is aimed at 3D artists, game developers, technical artists, and retro enthusi
 
 ## Features
 
+- **GTE Screen Snap (PS1)** (new in 1.8.0): real PlayStation vertex jitter. Every vertex snaps to a whole pixel of the PS1 screen grid like the GTE chip did, following your render resolution, Pixel-Perfect Upscale or a custom grid such as 320×240
 - **Applied to** — see every PSX effect on the active object at a glance, toggle, jump to its settings or remove it
 - **PSX Asset Bake** — bake a multi-material mesh into one packed master texture, one UV map and one material
 - **Texture Blend** — paint a blend mask between two textures directly on the object, preview it live and bake it
@@ -22,8 +25,8 @@ It is aimed at 3D artists, game developers, technical artists, and retro enthusi
 - **Texture Generator** with checkerboards, gradients, paint-ready bases, and a labeled UV Debug Grid
 - **Color Dithering** with Bayer, Floyd–Steinberg, Atkinson, and other algorithms
 - **PSX PostFX** with six non-destructive material presets and real-time controls
-- **Vertex Wobble and Wobble PRO** with hold frames, axis controls, per-axis amplitude, and presets
-- **Vertex Screen Snapping** and **Texture Distort** for classic PS1-style instability
+- **Vertex Wobble PRO** with hold frames, axis controls, per-axis amplitude, and presets
+- **Vertex Snapping (art)** and **Texture Distort** for stylized PS1-style instability
 - **PSX Vertex Lighting / Gouraud** for baking scene lights into vertex colors
 - **PSX Billboard Sprite** for static, camera-facing, and animated PNG sprites
 - **Render Presets**, shadow controls, and **Pixel-Perfect Upscale**
@@ -31,6 +34,28 @@ It is aimed at 3D artists, game developers, technical artists, and retro enthusi
 - **Built-in English and Russian guides** available from the add-on
 
 ## What's New Since 1.6.2
+
+### 1.8.0: GTE Screen Snap, the Real PS1 Vertex Jitter
+
+The famous shaking geometry of PlayStation 1 games came from the GTE chip: it projected every vertex onto the screen and gave the rasterizer whole pixel coordinates with no subpixel precision. GTE Screen Snap does exactly that in Blender. Each vertex is projected through your camera, snapped to a whole pixel of the PS1 grid and put back at the same depth, so only its position on screen changes and shading, shadows and depth sorting stay intact.
+
+- **Follows your camera:** focal length, sensor fit, lens shift, orthographic cameras and animated zoom are picked up automatically
+- **Any render size and upscaling:** Auto matches the render or the Pixel-Perfect Upscale pixel blocks, Render Pixels uses the real render size, Custom sets any PS1 resolution (320×240, 512×240 and so on) for renders you upscale elsewhere. The panel tells you whether the render is a whole multiple of the grid
+- **Hardware rounding or artistic control:** Truncate like the GTE or round to the nearest pixel, and raise Step to exaggerate the jitter
+- **Vertex Snapping (art):** the previous snapping tool keeps working under a new name for a stylized look
+- **Classic Vertex Wobble removed:** Vertex Wobble PRO covers everything it did
+
+<p><img src="assets/gifs/gte-screen-snap-how-to.gif" alt="How to use GTE Screen Snap in Blender: open the PSX Retro tab, press Apply, choose the PS1 grid and Step"></p>
+
+**How to use it**
+
+1. Open the **PSX Retro** tab in the 3D Viewport sidebar (N) and expand **GTE Screen Snap (PS1)**
+2. Select your objects and press **Apply**
+3. Leave **PS1 Grid** on Auto, or choose Custom if you upscale in another program
+4. **Step 1** matches the PS1 exactly, higher values make the effect stronger
+5. Look through the camera or render: vertices jump by whole PS1 pixels as the camera moves
+
+[Read the 1.8.0 devlog](https://fawkek.itch.io/psx-retro-tools/devlog/1775012/psx-retro-tools-180-gte-screen-snap-the-real-ps1-vertex-jitter)
 
 ### 1.7.16 — Python 3.14 Support
 
@@ -150,26 +175,25 @@ It is aimed at 3D artists, game developers, technical artists, and retro enthusi
 
 ## Current Version
 
-Version `1.7.16`
+Version `1.8.0`, free to download
 
 Highlights from the current release:
 
-- New Applied to status block for the active object
-- Crisp Pixel-Perfect Upscale with fractional Pixelation and live updates
-- Animated Texture Distort, real 8/16-bit Color Depth, fixed Atkinson dithering
-- Render Settings preserves your own compositor; Retro Dither pattern travels with the .blend
-- All tools from the 1.7.0–1.7.14 updates included, including Texture Blend and PSX Asset Bake
+- New GTE Screen Snap (PS1) for real PlayStation vertex jitter
+- Works with any render resolution, Pixel-Perfect Upscale or a custom PS1 grid
+- Previous snapping kept as Vertex Snapping (art); classic Vertex Wobble replaced by Wobble PRO
+- All tools from the 1.7.x updates included: Applied to, Texture Blend, PSX Asset Bake, Retro Dither and more
 
 ## Compatibility
 
-- Blender `5.0`–`5.2` for the current `1.7.16` release (also tested on 5.3 beta and 5.4 alpha daily builds)
+- Blender `5.0`–`5.2` for the current `1.8.0` release (also tested on 5.3 beta and 5.4 alpha daily builds)
 - Version `1.6.2` remains available separately for Blender `4.3`
 - Packages for Windows x64, macOS (Apple Silicon and Intel) and Linux x64
 - Pillow is bundled for Python 3.11, 3.13 and 3.14; NumPy is provided by Blender — nothing extra to install
 
 ## Installation
 
-The addon itself is distributed through itch.io:
+PSX Retro Tools is free. The addon itself is distributed through itch.io:
 
 [Download and install from itch.io](https://fawkek.itch.io/psx-retro-tools)
 
@@ -199,9 +223,23 @@ This repository does not grant permission to copy, redistribute, repackage, reve
 
 See [LICENSE.md](LICENSE.md) for details.
 
+## FAQ
+
+**Is PSX Retro Tools free?**
+Yes. The add-on is free to download from itch.io.
+
+**How do I get real PS1 vertex jitter in Blender?**
+Use GTE Screen Snap: it snaps every vertex to whole pixels of the PS1 screen grid, the same way the PlayStation GTE did, so the jitter comes from camera movement and resolution.
+
+**Does it work with upscaled renders?**
+Yes. Auto mode follows Pixel-Perfect Upscale, and Custom mode lets you set a PS1 grid such as 320×240 when you upscale in another program.
+
+**Which Blender versions are supported?**
+Blender 5.0, 5.1 and 5.2 on Windows x64, macOS (Apple Silicon and Intel) and Linux x64.
+
 ## Tags
 
-#Blender · #BlenderAddon · #PSX · #PS1 · #PlayStation · #RetroGraphics · #LowPoly · #PixelArt · #Dithering · #VertexWobble · #VertexSnapping · #TextureBaking · #TextureAtlas · #TexturePainting · #GouraudShading · #BillboardSprites · #Compositor · #CRT · #GameArt · #GameDev · #IndieDev · #RetroGameDev
+#FreeBlenderAddon · #Free · #Blender · #Blender5 · #BlenderAddon · #PSX · #PS1 · #PlayStation · #RetroGraphics · #LowPoly · #PixelArt · #Dithering · #VertexWobble · #VertexJitter · #VertexSnapping · #GTE · #ScreenSpaceSnapping · #PS1Graphics · #PSXStyle · #TextureBaking · #TextureAtlas · #TexturePainting · #GouraudShading · #BillboardSprites · #Compositor · #CRT · #GameArt · #GameDev · #IndieDev · #RetroGameDev
 
 ## Links
 
