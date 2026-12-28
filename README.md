@@ -1,8 +1,8 @@
 # PSX Retro Tools: Free PS1 / PSX Graphics Add-on for Blender
 
-**Free Blender add-on** for authentic PlayStation 1 style visuals: real PS1 vertex jitter (GTE screen snapping), vertex wobble, low-poly rendering, low-resolution textures, dithering, Gouraud vertex lighting, billboards, Pixel-Perfect Upscale and retro post-processing. Works with Blender 5.0, 5.1 and 5.2 on Windows, macOS and Linux.
+**Free Blender add-on** for authentic PlayStation 1 style visuals: real PS1 vertex jitter (GTE screen snapping), surface-locked pixels and dithering, vertex wobble, low-poly rendering, low-resolution textures, dithering, Gouraud vertex lighting, billboards, Pixel-Perfect Upscale and retro post-processing. Works with Blender 5.0, 5.1 and 5.2 on Windows, macOS and Linux.
 
-**Free to download · Downloaded by 16,000+ artists and developers · Latest version 1.8.0**
+**Free to download · Downloaded by 16,000+ artists and developers · Latest version 1.9.0**
 
 <p><img src="assets/gifs/gte-screen-snap-ps1-vertex-jitter.gif" alt="PS1 vertex jitter in Blender: GTE Screen Snap snaps Suzanne's vertices to whole PS1 screen pixels while the camera moves"></p>
 
@@ -16,7 +16,9 @@ It is aimed at 3D artists, game developers, technical artists, and retro enthusi
 
 ## Features
 
-- **GTE Screen Snap (PS1)** (new in 1.8.0): real PlayStation vertex jitter. Every vertex snaps to a whole pixel of the PS1 screen grid like the GTE chip did, following your render resolution, Pixel-Perfect Upscale or a custom grid such as 320×240
+- **Surface Lock, Area and Rotation Lock** (new in 1.9.0) — pixel sampling for animation, with surface-locked or screen-space patterns and a mode for camera rotations (Blender 5.2+)
+- **Independent color block and dither grain sizes** for finer control of retro rendering
+- **GTE Screen Snap (PS1)** (introduced in 1.8.0): real PlayStation vertex jitter. Every vertex snaps to a whole pixel of the PS1 screen grid like the GTE chip did, following your render resolution, Pixel-Perfect Upscale or a custom grid such as 320×240
 - **Applied to** — see every PSX effect on the active object at a glance, toggle, jump to its settings or remove it
 - **PSX Asset Bake** — bake a multi-material mesh into one packed master texture, one UV map and one material
 - **Texture Blend** — paint a blend mask between two textures directly on the object, preview it live and bake it
@@ -34,6 +36,20 @@ It is aimed at 3D artists, game developers, technical artists, and retro enthusi
 - **Built-in English and Russian guides** available from the add-on
 
 ## What's New Since 1.6.2
+
+### 1.9.0: Surface Lock for Moving Pixels and Dither
+
+Surface Lock ties the pixel and dither pattern to the geometry, so it travels with moving characters and surfaces instead of sliding across them. The corridor comparison in the devlog shows how this differs from Area's screen-space sampling.
+
+- **Surface Lock:** use Camera Bind to project a shared grid at a reference frame, or Render UV for larger turns on meshes with a clean unwrap.
+- **Area:** keeps the sampling grid in screen space.
+- **Rotation Lock:** anchors the grid to world directions for perspective cameras rotating in place.
+- **Separate pixel and grain sizes:** control color block size independently of dither grain; Fixed Screen Grain can keep the dither size constant on screen.
+- **Texture Distort:** optional PS1-style affine texture mapping.
+
+Surface Lock requires editable materials and extra render passes. Check silhouettes and newly visible surfaces when rendering motion. The three new sampling modes require Blender 5.2 or later in the 5.x series; Blender 5.0 and 5.1 use Classic sampling.
+
+[Read the 1.9.0 devlog and see the comparison](https://fawkek.itch.io/psx-retro-tools/devlog/1921839/psx-retro-tools-190-surface-lock-keeps-pixels-and-dither-on-moving-objects)
 
 ### 1.8.0: GTE Screen Snap, the Real PS1 Vertex Jitter
 
@@ -175,19 +191,22 @@ The famous shaking geometry of PlayStation 1 games came from the GTE chip: it pr
 
 ## Current Version
 
-Version `1.8.0`, free to download
+Version `1.9.0`, free to download
 
 Highlights from the current release:
 
-- New GTE Screen Snap (PS1) for real PlayStation vertex jitter
-- Works with any render resolution, Pixel-Perfect Upscale or a custom PS1 grid
-- Previous snapping kept as Vertex Snapping (art); classic Vertex Wobble replaced by Wobble PRO
-- All tools from the 1.7.x updates included: Applied to, Texture Blend, PSX Asset Bake, Retro Dither and more
+- Surface Lock, Area and Rotation Lock sampling modes for animation (Blender 5.2+)
+- Independent color block and dither grain sizes, with Fixed Screen Grain for Surface Lock
+- Optional PS1 affine texture mapping in Texture Distort
+- Includes GTE Screen Snap, Pixel-Perfect Upscale, Applied to, Texture Blend, PSX Asset Bake, Retro Dither and the earlier production tools
+
+[Release notes and examples](https://fawkek.itch.io/psx-retro-tools/devlog/1921839/psx-retro-tools-190-surface-lock-keeps-pixels-and-dither-on-moving-objects)
 
 ## Compatibility
 
-- Blender `5.0`–`5.2` for the current `1.8.0` release (also tested on 5.3 beta and 5.4 alpha daily builds)
-- Version `1.6.2` remains available separately for Blender `4.3`
+- Blender `5.x` for the current `1.9.0` release; installation instructions cover Blender `5.0`–`5.2`
+- **Surface Lock, Area and Rotation Lock** require Blender `5.2` or newer in the 5.x series; Blender `5.0` and `5.1` use Classic sampling
+- Blender 4.x is not supported by the current release; the legacy 1.6.2 download was withdrawn.
 - Packages for Windows x64, macOS (Apple Silicon and Intel) and Linux x64
 - Pillow is bundled for Python 3.11, 3.13 and 3.14; NumPy is provided by Blender — nothing extra to install
 
@@ -235,7 +254,7 @@ Use GTE Screen Snap: it snaps every vertex to whole pixels of the PS1 screen gri
 Yes. Auto mode follows Pixel-Perfect Upscale, and Custom mode lets you set a PS1 grid such as 320×240 when you upscale in another program.
 
 **Which Blender versions are supported?**
-Blender 5.0, 5.1 and 5.2 on Windows x64, macOS (Apple Silicon and Intel) and Linux x64.
+Blender 5.0–5.2 on Windows x64, macOS (Apple Silicon and Intel) and Linux x64. Surface Lock, Area and Rotation Lock require Blender 5.2 or newer in the 5.x series; 5.0 and 5.1 use Classic sampling.
 
 ## Tags
 
